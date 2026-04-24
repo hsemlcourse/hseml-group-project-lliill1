@@ -1,9 +1,9 @@
 [![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/kOqwghv0)
-# ML Project — [Название проекта]
+# ML Project — Предсказание крупных и потенциально опасных астероидов
 
-**Студент:** [ФИО / Student ID]
+**Студент:** Говорова Всеслава Евгеньевна
 
-**Группа:** [Группа]
+**Группа:** БИВ234
 
 
 ## Оглавление
@@ -20,11 +20,12 @@
 
 <!-- Кратко опишите задачу: что предсказываем, какой датасет, метрика качества -->
 
-**Задача:** [Классификация / Регрессия / Кластеризация / ...]
+**Задача:** Классификация
 
-**Датасет:** [Название и источник датасета]
+**Датасет:** [NASA - Nearest Earth Objects](https://www.kaggle.com/datasets/sameepvani/nasa-nearest-earth-objects?select=neo.csv)  
+файл neo.csv
 
-**Целевая метрика:** [Accuracy / F1 / RMSE / ...]
+**Целевая метрика:** Recall (класс 1) + F2-score  
 
 
 ## Структура репозитория
@@ -54,11 +55,10 @@
 
 ## Запуск
 
-Этот блок замените способом запуска вашего сервиса.
 ```bash
 # 1. Клонировать репозиторий
-git clone <url>
-cd <repo-name>
+git clone https://github.com/hsemlcourse/hseml-group-project-lliill1.git
+cd hseml-group-project-lliill1
 
 # 2. Создать виртуальное окружение
 python -m venv .venv
