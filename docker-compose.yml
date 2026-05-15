@@ -1,0 +1,34 @@
+# NASA NEO Asteroid Classification
+#
+# Запуск:    docker compose up
+# Остановка: docker compose down
+#
+# Jupyter: http://localhost:8888
+
+services:
+  notebook:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: neo-asteroids:latest
+    container_name: neo_jupyter
+    ports:
+      - "8888:8888"
+    volumes:
+      # Данные на хосте — не в образе
+      - ./data:/app/data
+      # Ноутбуки монтируются для live-редактирования
+      - ./notebooks:/app/notebooks
+      # Модели и отчёты сохраняются на хост
+      - ./models:/app/models
+      - ./report:/app/report
+      # Исходники
+      - ./src:/app/src
+    environment:
+      - PYTHONHASHSEED=42
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8888/api"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
